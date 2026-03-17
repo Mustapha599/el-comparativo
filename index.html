@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Comparativo — Spanisch Q2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0e0b08;
+      --surface:   #1a1510;
+      --card:      #211c16;
+      --border:    #3a3020;
+      --gold:      #e8a830;
+      --amber:     #c97820;
+      --terra:     #c04830;
+      --cream:     #f5ead8;
+      --muted:     #9a8e7a;
+      --esp:       #e8a830;
+      --de:        #8ec4e8;
+      --radius:    14px;
+    }
+
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .45;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  padding: 80px 40px 60px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, #c9782040 0%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 80% 120%, #c0483020 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.lang-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: #e8a83015;
+  border: 1px solid #e8a83035;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 28px;
+  animation: fadeUp .6s ease both;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -.02em;
+  animation: fadeUp .7s .1s ease both;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  animation: fadeUp .7s .2s ease both;
+}
+
+.subtitle strong { color: var(--cream); font-weight: 500; }
+
+/* ── NAV PILLS ── */
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+  animation: fadeUp .7s .3s ease both;
+}
+
+.nav-pills a {
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all .25s;
+}
+
+.nav-pills a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #e8a83010;
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px 120px;
+}
+
+/* ── SECTION HEADING ── */
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+section { margin-bottom: 80px; }
+
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.15;
+}
+
+.section-divider {
+  width: 48px; height: 2px;
+  background: var(--gold);
+  margin: 16px 0 28px;
+  border-radius: 2px;
+}
+
+p { color: #c8bfae; font-size: .97rem; }
+p + p { margin-top: 12px; }
+
+/* ── DEFINITION BOX ── */
+.definition-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 28px 0;
+}
+
+.definition-box p { color: var(--cream); font-size: 1rem; line-height: 1.8; }
+
+/* ── TYPE CARDS ── */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.type-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+
+.type-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.type-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.card-sup::before  { background: var(--gold); }
+.card-inf::before  { background: var(--terra); }
+.card-igual::before { background: var(--de); }
+.card-irr::before  { background: #a070e0; }
+
+.card-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.card-sup  .card-tag { background: #e8a83020; color: var(--gold); border: 1px solid #e8a83040; }
+.card-inf  .card-tag { background: #c0483020; color: #e88070; border: 1px solid #c0483040; }
+.card-igual .card-tag { background: #8ec4e820; color: var(--de); border: 1px solid #8ec4e840; }
+.card-irr  .card-tag { background: #a070e020; color: #c0a0f0; border: 1px solid #a070e040; }
+
+.type-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.type-card p { font-size: .88rem; color: var(--muted); margin-bottom: 16px; }
+
+/* ── FORMULA ── */
+.formula {
+  background: #0e0b08;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: .8rem;
+  color: var(--cream);
+  letter-spacing: .04em;
+}
+
+.formula .kw { color: var(--gold); font-weight: 500; }
+.formula .kw-blue { color: var(--de); font-weight: 500; }
+
+/* ── EXAMPLE BLOCKS ── */
+.examples { margin-top: 16px; }
+
+.example-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: #0e0b0880;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: border-color .2s;
+}
+
+.example-row:hover { border-color: var(--border); }
+
+.ex-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+.card-inf  .ex-dot { background: #e88070; }
+.card-igual .ex-dot { background: var(--de); }
+.card-irr  .ex-dot { background: #c0a0f0; }
+
+.ex-content { flex: 1; }
+
+.ex-es {
+  font-size: .95rem;
+  color: var(--cream);
+  font-weight: 400;
+}
+
+.ex-es .highlight { color: var(--gold); font-weight: 500; }
+.card-inf  .ex-es .highlight { color: #e88070; }
+.card-igual .ex-es .highlight { color: var(--de); }
+.card-irr  .ex-es .highlight { color: #c0a0f0; }
+
+.ex-de {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── IRREGULAR TABLE ── */
+.irr-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: .9rem;
+}
+
+.irr-table thead tr {
+  border-bottom: 2px solid var(--border);
+}
+
+.irr-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.irr-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--cream);
+}
+
+.irr-table tr:last-child td { border-bottom: none; }
+
+.irr-table td:nth-child(2) {
+  color: #c0a0f0;
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+}
+
+.irr-table td:nth-child(3) {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.irr-table td:nth-child(4) {
+  color: #9acca8;
+  font-size: .85rem;
+  font-style: italic;
+}
+
+.irr-table tbody tr:hover td { background: var(--card); }
+
+/* ── SUMMARY TABLE ── */
+.summary-wrap {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+.summary-table th {
+  background: var(--card);
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+  font-weight: 400;
+}
+
+.summary-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.summary-table td:first-child {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.summary-table td:nth-child(2) {
+  font-family: 'DM Mono', monospace;
+  font-size: .82rem;
+  color: var(--gold);
+}
+
+.summary-table td:nth-child(3) {
+  color: #c8bfae;
+  font-style: italic;
+  font-size: .88rem;
+}
+
+.summary-table td:nth-child(4) {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.summary-table tbody tr:hover td { background: var(--card); }
+
+/* ── QUIZ SECTION ── */
+/* ── QUIZ WRAP ── */
+.quiz-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 24px;
+}
+
+/* ── SENTENCE WITH BLANKS ── */
+.sentence-line {
+  font-size: 1.15rem;
+  color: var(--cream);
+  line-height: 2.2;
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sent-text { white-space: pre; }
+
+.blank-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px dashed var(--border);
+  background: #0e0b0860;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: .82rem;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  user-select: none;
+}
+
+.blank-slot:hover { border-color: var(--gold); }
+
+.blank-slot.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  background: #e8a83015;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.blank-slot.correct-slot {
+  border-color: #5ab575;
+  background: #5ab57515;
+  color: #9adcaa;
+}
+
+.blank-slot.wrong-slot {
+  border-color: var(--terra);
+  background: #c0483015;
+  color: #e08070;
+}
+
+/* ── HINT ── */
+.quiz-hint {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+/* ── BUILDING BLOCKS ── */
+.blocks-label {
+  font-family: 'DM Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.blocks-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  min-height: 44px;
+  padding: 12px;
+  background: #0e0b0860;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.block-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: all .18s;
+  user-select: none;
+}
+
+.block-chip:hover { border-color: var(--gold); color: var(--gold); background: #e8a83010; }
+.block-chip.used  { opacity: .25; pointer-events: none; }
+
+/* ── FEEDBACK ── */
+.quiz-feedback {
+  margin-top: 4px;
+  font-size: .88rem;
+  min-height: 22px;
+  transition: opacity .2s;
+}
+
+.quiz-feedback.ok  { color: #9adcaa; }
+.quiz-feedback.bad { color: #e08070; }
+
+/* ── NAV ── */
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quiz-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.quiz-btn-row { display: flex; gap: 10px; }
+
+.btn {
+  background: var(--gold);
+  color: #0e0b08;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+}
+
+.btn:hover { opacity: .88; transform: translateY(-1px); }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); opacity: 1; }
+
+/* ── SCORE BOX ── */
+.score-box {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.score-box .score-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.score-box p { color: var(--muted); margin-top: 8px; }
+
+/* active blank highlight */
+.blank-slot.active-slot {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #e8a83030;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  font-size: .8rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+footer span { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  header { padding: 60px 20px 40px; }
+  main { padding: 40px 16px 80px; }
+  .type-grid { grid-template-columns: 1fr; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="header-bg"></div>
+  <div class="lang-badge">Spanisch · Grammatik · Q2 NRW</div>
+  <h1>El <em>Comparativo</em></h1>
+  <p class="subtitle">Vergleiche ausdrücken — <strong>Theorie, Struktur &amp; Übungen</strong></p>
+
+</header>
+
+<main>
+
+  <!-- ── 1. DEFINITION ── -->
+
+  <section id="definition" class="reveal">
+    <div class="section-label">01 — Grundlage</div>
+    <h2>Was ist der Komparativ?</h2>
+    <div class="section-divider"></div>
+
+```
+<div class="definition-box">
+  <p>Der <strong>Komparativ</strong> (<em>el comparativo</em>) ist eine grammatische Form, mit der zwei Dinge, Personen oder Sachverhalte hinsichtlich einer Eigenschaft miteinander verglichen werden. Im Spanischen unterscheidet man drei Arten von Vergleichen:</p>
+</div>
+
+<p>Im Deutschen sagen wir: „größer <strong>als</strong>", „genauso groß <strong>wie</strong>", „kleiner <strong>als</strong>". Im Spanischen gibt es für jeden dieser Fälle eine eigene Konstruktion, die du kennen musst.</p>
+<p>Der Komparativ kann sich auf <strong>Adjektive</strong> (<em>adjetivos</em>), <strong>Adverbien</strong> (<em>adverbios</em>) und <strong>Substantive</strong> (<em>sustantivos</em>) beziehen.</p>
+
+<div class="type-grid" style="margin-top:36px;">
+  <div class="type-card card-sup">
+    <span class="card-tag">Überlegenheit</span>
+    <h3>Comparativo de Superioridad</h3>
+    <p>A ist <strong>mehr / -er</strong> als B</p>
+    <div class="formula"><span class="kw">más</span> + Adj/Adv + <span class="kw">que</span></div>
+  </div>
+  <div class="type-card card-inf">
+    <span class="card-tag">Unterlegenheit</span>
+    <h3>Comparativo de Inferioridad</h3>
+    <p>A ist <strong>weniger / -er</strong> als B</p>
+    <div class="formula"><span class="kw" style="color:#e88070">menos</span> + Adj/Adv + <span class="kw" style="color:#e88070">que</span></div>
+  </div>
+  <div class="type-card card-igual">
+    <span class="card-tag">Gleichheit</span>
+    <h3>Comparativo de Igualdad</h3>
+    <p>A ist <strong>genauso</strong> wie B</p>
+    <div class="formula"><span class="kw-blue">tan</span> + Adj/Adv + <span class="kw-blue">como</span></div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ── 2. SUPERIORIDAD ── -->
+
+  <section id="superioridad" class="reveal">
+    <div class="section-label">02 — Überlegenheit</div>
+    <h2>Comparativo de Superioridad</h2>
+    <div class="section-divider"></div>
+
+```
+<p>Mit dem Komparativ der Überlegenheit drückt man aus, dass A in Bezug auf eine Eigenschaft <strong>mehr hat als</strong> B. Auf Deutsch entspricht das Formen wie „größer als", „schneller als", „interessanter als".</p>
+
+<div class="type-grid">
+  <div class="type-card card-sup" style="grid-column: 1 / -1;">
+    <span class="card-tag">Formel</span>
+    <h3>Struktur</h3>
+    <div class="formula" style="margin-bottom:14px;">
+      <span class="kw">más</span> + Adjektiv/Adverb + <span class="kw">que</span> + Vergleichsobjekt
+    </div>
+    <p style="margin-bottom:0; font-size:.88rem; color:var(--muted);">Bei Substantiven: <code style="color:var(--cream)">más + Substantiv + que</code></p>
+
+    <div class="examples" style="margin-top:20px;">
+      <div class="example-row">
+        <div class="ex-dot"></div>
+        <div class="ex-content">
+          <div class="ex-es">Madrid es <span class="highlight">más grande que</span> Barcelona.</div>
+          <div class="ex-de">Madrid ist größer als Barcelona.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot"></div>
+        <div class="ex-content">
+          <div class="ex-es">Mi hermano corre <span class="highlight">más rápido que</span> yo.</div>
+          <div class="ex-de">Mein Bruder läuft schneller als ich.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot"></div>
+        <div class="ex-content">
+          <div class="ex-es">Ella tiene <span class="highlight">más libros que</span> su amiga.</div>
+          <div class="ex-de">Sie hat mehr Bücher als ihre Freundin.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot"></div>
+        <div class="ex-content">
+          <div class="ex-es">Este examen es <span class="highlight">más difícil que</span> el anterior.</div>
+          <div class="ex-de">Diese Prüfung ist schwieriger als die vorherige.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot"></div>
+        <div class="ex-content">
+          <div class="ex-es">Hablas español <span class="highlight">más claramente que</span> antes.</div>
+          <div class="ex-de">Du sprichst Spanisch klarer als früher.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ── 3. INFERIORIDAD ── -->
+
+  <section id="inferioridad" class="reveal">
+    <div class="section-label">03 — Unterlegenheit</div>
+    <h2>Comparativo de Inferioridad</h2>
+    <div class="section-divider"></div>
+
+```
+<p>Mit dem Komparativ der Unterlegenheit drückt man aus, dass A in Bezug auf eine Eigenschaft <strong>weniger hat als</strong> B. Im Deutschen entspricht das Konstruktionen wie „weniger interessant als" oder „nicht so schnell wie".</p>
+
+<div class="type-grid">
+  <div class="type-card card-inf" style="grid-column: 1 / -1;">
+    <span class="card-tag">Formel</span>
+    <h3>Struktur</h3>
+    <div class="formula" style="margin-bottom:14px; --gold:#e88070;">
+      <span class="kw" style="color:#e88070">menos</span> + Adjektiv/Adverb + <span class="kw" style="color:#e88070">que</span> + Vergleichsobjekt
+    </div>
+    <p style="margin-bottom:0; font-size:.88rem; color:var(--muted);">Bei Substantiven: <code style="color:var(--cream)">menos + Substantiv + que</code></p>
+
+    <div class="examples" style="margin-top:20px;">
+      <div class="example-row">
+        <div class="ex-dot" style="background:#e88070"></div>
+        <div class="ex-content">
+          <div class="ex-es">Este libro es <span class="highlight" style="color:#e88070">menos interesante que</span> el otro.</div>
+          <div class="ex-de">Dieses Buch ist weniger interessant als das andere.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot" style="background:#e88070"></div>
+        <div class="ex-content">
+          <div class="ex-es">Yo hablo <span class="highlight" style="color:#e88070">menos rápido que</span> mi profesora.</div>
+          <div class="ex-de">Ich spreche langsamer als meine Lehrerin.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot" style="background:#e88070"></div>
+        <div class="ex-content">
+          <div class="ex-es">Tengo <span class="highlight" style="color:#e88070">menos tiempo que</span> tú.</div>
+          <div class="ex-de">Ich habe weniger Zeit als du.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot" style="background:#e88070"></div>
+        <div class="ex-content">
+          <div class="ex-es">El norte es <span class="highlight" style="color:#e88070">menos soleado que</span> el sur.</div>
+          <div class="ex-de">Der Norden ist weniger sonnig als der Süden.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ── 4. IGUALDAD ── -->
+
+  <section id="igualdad" class="reveal">
+    <div class="section-label">04 — Gleichheit</div>
+    <h2>Comparativo de Igualdad</h2>
+    <div class="section-divider"></div>
+
+```
+<p>Mit dem Komparativ der Gleichheit drückt man aus, dass A und B in einer Eigenschaft <strong>gleich</strong> sind. Im Deutschen entspricht das „genauso … wie".</p>
+<p style="margin-top:10px">Hier gibt es <strong>zwei Konstruktionen</strong>, je nachdem ob ein Adjektiv/Adverb oder ein Substantiv verglichen wird:</p>
+
+<div class="type-grid" style="margin-top:28px;">
+  <!-- tan ... como -->
+  <div class="type-card card-igual">
+    <span class="card-tag" style="background:#8ec4e820;color:var(--de);border:1px solid #8ec4e840;">Adj · Adv</span>
+    <h3>tan … como</h3>
+    <p>Für Adjektive und Adverbien — „genauso … wie"</p>
+    <div class="formula">
+      <span class="kw-blue">tan</span> + Adj/Adv + <span class="kw-blue">como</span>
+    </div>
+    <div class="examples" style="margin-top:16px;">
+      <div class="example-row">
+        <div class="ex-dot" style="background:var(--de)"></div>
+        <div class="ex-content">
+          <div class="ex-es">Soy <span class="highlight" style="color:var(--de)">tan alto como</span> mi padre.</div>
+          <div class="ex-de">Ich bin genauso groß wie mein Vater.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot" style="background:var(--de)"></div>
+        <div class="ex-content">
+          <div class="ex-es">Habla <span class="highlight" style="color:var(--de)">tan bien como</span> un nativo.</div>
+          <div class="ex-de">Er spricht genauso gut wie ein Muttersprachler.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- tanto ... como -->
+  <div class="type-card card-igual">
+    <span class="card-tag" style="background:#8ec4e820;color:var(--de);border:1px solid #8ec4e840;">Substantiv</span>
+    <h3>tanto/a/os/as … como</h3>
+    <p>Für Substantive — richtet sich nach Genus &amp; Numerus</p>
+    <div class="formula">
+      <span class="kw-blue">tanto/a/os/as</span> + Subst. + <span class="kw-blue">como</span>
+    </div>
+    <div class="examples" style="margin-top:16px;">
+      <div class="example-row">
+        <div class="ex-dot" style="background:var(--de)"></div>
+        <div class="ex-content">
+          <div class="ex-es">Tengo <span class="highlight" style="color:var(--de)">tantos amigos como</span> tú.</div>
+          <div class="ex-de">Ich habe genauso viele Freunde wie du.</div>
+        </div>
+      </div>
+      <div class="example-row">
+        <div class="ex-dot" style="background:var(--de)"></div>
+        <div class="ex-content">
+          <div class="ex-es">Hay <span class="highlight" style="color:var(--de)">tanta gente como</span> ayer.</div>
+          <div class="ex-de">Es gibt genauso viele Leute wie gestern.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- tanto kongruenz box -->
+<div class="definition-box" style="margin-top:20px; border-left-color: var(--de);">
+  <p><strong style="color:var(--de)">Kongruenz von <em>tanto</em>:</strong> Das Wort <em>tanto</em> passt sich in Genus und Numerus an das folgende Substantiv an: <em>tanto</em> (mask. sg.) · <em>tanta</em> (fem. sg.) · <em>tantos</em> (mask. pl.) · <em>tantas</em> (fem. pl.).</p>
+</div>
+```
+
+  </section>
+
+  <!-- ── 5. IRREGULARES ── -->
+
+  <section id="irregulares" class="reveal">
+    <div class="section-label">05 — Unregelmäßige Formen</div>
+    <h2>Comparativos Irregulares</h2>
+    <div class="section-divider"></div>
+
+```
+<p>Einige sehr häufige Adjektive und Adverbien bilden ihren Komparativ <strong>unregelmäßig</strong> — also ohne <em>más/menos</em>. Diese Formen müssen auswendig gelernt werden.</p>
+
+<div class="definition-box" style="border-left-color: #a070e0; margin-bottom:0;">
+  <p><strong style="color:#c0a0f0">Achtung:</strong> Es ist grammatisch <em>falsch</em>, bei diesen Formen <em>más/menos</em> hinzuzufügen. Man sagt <em>mejor</em>, nicht <em>más bueno</em>.</p>
+</div>
+
+<table class="irr-table">
+  <thead>
+    <tr>
+      <th>Grundform</th>
+      <th>Komparativ</th>
+      <th>Bedeutung</th>
+      <th>Beispielsatz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><em>bueno</em> (gut)</td>
+      <td>mejor</td>
+      <td>besser</td>
+      <td>Tu idea es <em>mejor que</em> la mía.</td>
+    </tr>
+    <tr>
+      <td><em>malo</em> (schlecht)</td>
+      <td>peor</td>
+      <td>schlechter</td>
+      <td>Este hotel es <em>peor que</em> el anterior.</td>
+    </tr>
+    <tr>
+      <td><em>grande</em> (groß / alt)</td>
+      <td>mayor</td>
+      <td>größer / älter</td>
+      <td>Mi hermana es <em>mayor que</em> yo.</td>
+    </tr>
+    <tr>
+      <td><em>pequeño</em> (klein / jung)</td>
+      <td>menor</td>
+      <td>kleiner / jünger</td>
+      <td>Él es <em>menor que</em> su primo.</td>
+    </tr>
+    <tr>
+      <td><em>mucho</em> (viel)</td>
+      <td>más</td>
+      <td>mehr</td>
+      <td>Quiero <em>más</em> información.</td>
+    </tr>
+    <tr>
+      <td><em>poco</em> (wenig)</td>
+      <td>menos</td>
+      <td>weniger</td>
+      <td>Hay <em>menos</em> gente hoy.</td>
+    </tr>
+    <tr>
+      <td><em>bien</em> (gut → Adv.)</td>
+      <td>mejor</td>
+      <td>besser</td>
+      <td>Hoy me siento <em>mejor que</em> ayer.</td>
+    </tr>
+    <tr>
+      <td><em>mal</em> (schlecht → Adv.)</td>
+      <td>peor</td>
+      <td>schlechter</td>
+      <td>Hoy llueve <em>peor que</em> ayer.</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+  </section>
+
+  <!-- ── 6. ÜBERSICHT ── -->
+
+  <section id="uebersicht" class="reveal">
+    <div class="section-label">06 — Zusammenfassung</div>
+    <h2>Übersicht aller Formen</h2>
+    <div class="section-divider"></div>
+
+```
+<div class="summary-wrap">
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Typ</th>
+        <th>Formel</th>
+        <th>Beispiel (ES)</th>
+        <th>Übersetzung (DE)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Superioridad</td>
+        <td>más + Adj + que</td>
+        <td><em>Es más fácil que</em> antes.</td>
+        <td>Es ist einfacher als früher.</td>
+      </tr>
+      <tr>
+        <td>Inferioridad</td>
+        <td>menos + Adj + que</td>
+        <td><em>Es menos caro que</em> el otro.</td>
+        <td>Es ist weniger teuer als das andere.</td>
+      </tr>
+      <tr>
+        <td>Igualdad (Adj)</td>
+        <td>tan + Adj + como</td>
+        <td><em>Es tan bueno como</em> el tuyo.</td>
+        <td>Es ist genauso gut wie deins.</td>
+      </tr>
+      <tr>
+        <td>Igualdad (Subst.)</td>
+        <td>tanto/a/os/as + N + como</td>
+        <td><em>Tiene tantas horas como</em> yo.</td>
+        <td>Sie hat genauso viele Stunden wie ich.</td>
+      </tr>
+      <tr>
+        <td>Irregular</td>
+        <td>mejor / peor / mayor / menor + que</td>
+        <td><em>Es mejor que</em> antes.</td>
+        <td>Es ist besser als früher.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+  </section>
+
+  <!-- ── 7. AUFGABEN-GENERATOR ── -->
+
+  <section id="generator" class="reveal">
+    <div class="section-label">07 — Aufgaben-Generator</div>
+    <h2>Neue Aufgabe generieren</h2>
+    <div class="section-divider"></div>
+    <p>Klicke auf den Button — eine neue Aufgabe wird erstellt. Setze die Bausteine in die richtigen Lücken ein.</p>
+
+```
+<div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+  <button class="btn" id="generateBtn" onclick="generateQuestion()">✦ Neue Aufgabe generieren</button>
+</div>
+
+<div class="quiz-wrap" id="task-wrap" style="margin-top:24px; display:none;">
+  <div id="task-container"></div>
+</div>
+```
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Spanisch · Q2 NRW &nbsp;·&nbsp; <span>El Comparativo</span> &nbsp;·&nbsp; Lernmaterial</p>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ══════════════════════════════════════════════════════
+   LOKALER FRAGENPOOL — FILL IN THE BLANKS
+   parts: array aus Strings; "__" = Lücke
+   blanks: korrekte Antworten in Reihenfolge
+   blocks: alle Chips (korrekte + Ablenker)
+   hint: deutsche Übersetzung
+   explain: Grammatikerklärung
+   ══════════════════════════════════════════════════════ */
+const POOL = [
+  // ── SUPERIORIDAD (14 Aufgaben) ──
+  { parts:["Madrid es ","__"," grande ","__"," Barcelona."], blanks:["más","que"], blocks:["más","que","menos","como","tan"], hint:"Madrid ist größer als Barcelona.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Este examen es ","__"," difícil ","__"," el anterior."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Diese Prüfung ist schwieriger als die vorherige.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Hablas español ","__"," claramente ","__"," antes."], blanks:["más","que"], blocks:["más","que","tan","como","tanto"], hint:"Du sprichst Spanisch klarer als früher.", explain:"Superioridad mit Adverb: más + Adv. + que." },
+  { parts:["Ella tiene ","__"," experiencia ","__"," yo."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Sie hat mehr Erfahrung als ich.", explain:"Superioridad mit Substantiv: más + Subst. + que." },
+  { parts:["El tren es ","__"," rápido ","__"," el autobús."], blanks:["más","que"], blocks:["más","que","menos","como","tan"], hint:"Der Zug ist schneller als der Bus.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Hoy hace ","__"," calor ","__"," ayer."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Heute ist es heißer als gestern.", explain:"Superioridad mit Substantiv (calor): más + Subst. + que." },
+  { parts:["Mi ciudad es ","__"," bonita ","__"," la tuya."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Meine Stadt ist schöner als deine.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Este restaurante sirve ","__"," platos ","__"," el otro."], blanks:["más","que"], blocks:["más","que","tantos","como","menos"], hint:"Dieses Restaurant serviert mehr Gerichte als das andere.", explain:"Superioridad mit Substantiv (pl.): más + Subst. + que." },
+  { parts:["La película de acción es ","__"," larga ","__"," la comedia."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Der Actionfilm ist länger als die Komödie.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Este año llueve ","__"," ","__"," el año pasado."], blanks:["más","que"], blocks:["más","que","menos","como","tan"], hint:"Dieses Jahr regnet es mehr als letztes Jahr.", explain:"Superioridad mit Adverb: más + que (ohne Adjektiv möglich)." },
+  { parts:["La tarea de matemáticas es ","__"," complicada ","__"," la de español."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Die Matheaufgabe ist komplizierter als die Spanischaufgabe.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Carlos trabaja ","__"," horas ","__"," su jefe."], blanks:["más","que"], blocks:["más","que","tantas","como","tan"], hint:"Carlos arbeitet mehr Stunden als sein Chef.", explain:"Superioridad mit Substantiv (pl.): más + Subst. + que." },
+  { parts:["El verano en Sevilla es ","__"," caluroso ","__"," en Berlín."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Der Sommer in Sevilla ist heißer als in Berlin.", explain:"Superioridad: más + Adjektiv + que." },
+  { parts:["Este vocabulario es ","__"," fácil de aprender ","__"," la gramática."], blanks:["más","que"], blocks:["más","que","tan","como","menos"], hint:"Dieses Vokabular ist leichter zu lernen als die Grammatik.", explain:"Superioridad: más + Adjektiv + que." },
+
+  // ── INFERIORIDAD (10 Aufgaben) ──
+  { parts:["Este libro es ","__"," interesante ","__"," el otro."], blanks:["menos","que"], blocks:["menos","que","más","como","tan"], hint:"Dieses Buch ist weniger interessant als das andere.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["El norte es ","__"," soleado ","__"," el sur."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Der Norden ist weniger sonnig als der Süden.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["Yo hablo ","__"," rápido ","__"," mi profesora."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Ich spreche langsamer als meine Lehrerin.", explain:"Inferioridad mit Adverb: menos + Adv. + que." },
+  { parts:["Tengo ","__"," tiempo ","__"," tú."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Ich habe weniger Zeit als du.", explain:"Inferioridad mit Substantiv: menos + Subst. + que." },
+  { parts:["Esta película es ","__"," emocionante ","__"," la anterior."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Dieser Film ist weniger aufregend als der vorherige.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["El apartamento es ","__"," espacioso ","__"," la casa."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Die Wohnung ist weniger geräumig als das Haus.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["Este barrio es ","__"," tranquilo ","__"," el centro."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Dieses Viertel ist weniger ruhig als das Zentrum.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["La versión digital es ","__"," cara ","__"," la impresa."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Die digitale Version ist weniger teuer als die gedruckte.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["Este camino es ","__"," largo ","__"," el de ayer."], blanks:["menos","que"], blocks:["menos","que","más","tan","como"], hint:"Dieser Weg ist kürzer (weniger lang) als der von gestern.", explain:"Inferioridad: menos + Adjektiv + que." },
+  { parts:["Los estudiantes tienen ","__"," deberes ","__"," antes."], blanks:["menos","que"], blocks:["menos","que","más","tantos","como"], hint:"Die Schüler haben weniger Hausaufgaben als früher.", explain:"Inferioridad mit Substantiv: menos + Subst. + que." },
+
+  // ── IGUALDAD tan … como (10 Aufgaben) ──
+  { parts:["Mi hermana habla ","__"," bien ","__"," yo."], blanks:["tan","como"], blocks:["tan","como","más","que","tanto"], hint:"Meine Schwester spricht genauso gut wie ich.", explain:"Igualdad mit Adverb: tan + Adv. + como." },
+  { parts:["Soy ","__"," alto ","__"," mi padre."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Ich bin genauso groß wie mein Vater.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["Este café es ","__"," bueno ","__"," el de Madrid."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Dieser Kaffee ist genauso gut wie der aus Madrid.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["Habla ","__"," bien ","__"," un nativo."], blanks:["tan","como"], blocks:["tan","como","más","que","tanto"], hint:"Er spricht genauso gut wie ein Muttersprachler.", explain:"Igualdad mit Adverb: tan + Adv. + como." },
+  { parts:["La gramática española es ","__"," compleja ","__"," la alemana."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Die spanische Grammatik ist genauso komplex wie die deutsche.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["Esta ciudad es ","__"," moderna ","__"," Barcelona."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Diese Stadt ist genauso modern wie Barcelona.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["El nuevo alumno aprende ","__"," rápido ","__"," los demás."], blanks:["tan","como"], blocks:["tan","como","más","que","tanto"], hint:"Der neue Schüler lernt genauso schnell wie die anderen.", explain:"Igualdad mit Adverb: tan + Adv. + como." },
+  { parts:["Este ejercicio es ","__"," importante ","__"," el anterior."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Diese Aufgabe ist genauso wichtig wie die vorherige.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["El español es ","__"," útil ","__"," el inglés."], blanks:["tan","como"], blocks:["tan","como","tanto","que","más"], hint:"Spanisch ist genauso nützlich wie Englisch.", explain:"Igualdad mit Adjektiv: tan + Adj. + como." },
+  { parts:["Hoy llegué ","__"," tarde ","__"," ayer."], blanks:["tan","como"], blocks:["tan","como","más","que","tanto"], hint:"Heute kam ich genauso spät wie gestern.", explain:"Igualdad mit Adverb: tan + Adv. + como." },
+
+  // ── IGUALDAD tanto/a/os/as … como (10 Aufgaben) ──
+  { parts:["Tengo ","__"," libros ","__"," tú."], blanks:["tantos","como"], blocks:["tantos","como","tanta","que","tan"], hint:"Ich habe genauso viele Bücher wie du. (libros = mask. pl.)", explain:"Igualdad + Subst. mask. pl.: tantos + Subst. + como." },
+  { parts:["Hay ","__"," gente ","__"," ayer."], blanks:["tanta","como"], blocks:["tanta","como","tantos","que","tan"], hint:"Es gibt genauso viele Leute wie gestern. (gente = fem. sg.)", explain:"Igualdad + Subst. fem. sg.: tanta + Subst. + como." },
+  { parts:["Ella bebe ","__"," agua ","__"," su hermano."], blanks:["tanta","como"], blocks:["tanta","como","tantos","que","tan"], hint:"Sie trinkt genauso viel Wasser wie ihr Bruder. (agua = fem.)", explain:"Igualdad + Subst. fem. sg.: tanta + Subst. + como." },
+  { parts:["Hay ","__"," problemas ","__"," soluciones."], blanks:["tantos","como"], blocks:["tantos","como","tanta","que","tan"], hint:"Es gibt genauso viele Probleme wie Lösungen. (problemas = mask. pl.)", explain:"Igualdad + Subst. mask. pl.: tantos + Subst. + como." },
+  { parts:["Tiene ","__"," horas de clase ","__"," yo."], blanks:["tantas","como"], blocks:["tantas","como","tantos","que","tan"], hint:"Er/Sie hat genauso viele Unterrichtsstunden wie ich. (horas = fem. pl.)", explain:"Igualdad + Subst. fem. pl.: tantas + Subst. + como." },
+  { parts:["Este mes hubo ","__"," lluvia ","__"," el anterior."], blanks:["tanta","como"], blocks:["tanta","como","tantos","que","tan"], hint:"Diesen Monat gab es genauso viel Regen wie den vorherigen. (lluvia = fem. sg.)", explain:"Igualdad + Subst. fem. sg.: tanta + Subst. + como." },
+  { parts:["En clase hay ","__"," chicos ","__"," chicas."], blanks:["tantos","como"], blocks:["tantos","como","tantas","que","tan"], hint:"In der Klasse gibt es genauso viele Jungen wie Mädchen. (chicos = mask. pl.)", explain:"Igualdad + Subst. mask. pl.: tantos + Subst. + como." },
+  { parts:["Él gana ","__"," dinero ","__"," su compañero."], blanks:["tanto","como"], blocks:["tanto","como","tantos","que","tan"], hint:"Er verdient genauso viel Geld wie sein Kollege. (dinero = mask. sg.)", explain:"Igualdad + Subst. mask. sg.: tanto + Subst. + como." },
+  { parts:["Hay ","__"," noticias buenas ","__"," malas."], blanks:["tantas","como"], blocks:["tantas","como","tantos","que","tan"], hint:"Es gibt genauso viele gute Nachrichten wie schlechte. (noticias = fem. pl.)", explain:"Igualdad + Subst. fem. pl.: tantas + Subst. + como." },
+  { parts:["Tenemos ","__"," trabajo ","__"," la semana pasada."], blanks:["tanto","como"], blocks:["tanto","como","tantos","que","tan"], hint:"Wir haben genauso viel Arbeit wie letzte Woche. (trabajo = mask. sg.)", explain:"Igualdad + Subst. mask. sg.: tanto + Subst. + como." },
+
+  // ── IRREGULARES (11 Aufgaben) ──
+  { parts:["Tu idea es ","__"," la mía."], blanks:["mejor que"], blocks:["mejor que","más buena que","peor que","bien que"], hint:"Deine Idee ist besser als meine. (irregular von bueno)", explain:"Irreguläre Form: bueno → mejor. Nie 'más bueno'!" },
+  { parts:["Este hotel es ","__"," el anterior."], blanks:["peor que"], blocks:["peor que","más malo que","menor que","menos bueno que"], hint:"Dieses Hotel ist schlechter als das vorherige. (irregular von malo)", explain:"Irreguläre Form: malo → peor. Nie 'más malo'!" },
+  { parts:["Mi hermana es ","__"," yo."], blanks:["mayor que"], blocks:["mayor que","más grande que","mejor que","más vieja que"], hint:"Meine Schwester ist älter als ich. (Alter → mayor)", explain:"Für Alter: mayor que — nie 'más grande que' für Personen." },
+  { parts:["Él es ","__"," su hermano."], blanks:["menor que"], blocks:["menor que","más pequeño que","peor que","menos grande que"], hint:"Er ist jünger als sein Bruder. (Alter → menor)", explain:"Für Alter: menor que — irreguläre Form von pequeño/joven." },
+  { parts:["Hoy me siento ","__"," ayer."], blanks:["mejor que"], blocks:["mejor que","más bien que","peor que","tan bien como"], hint:"Heute fühle ich mich besser als gestern. (irregular von bien)", explain:"Adverb bien → irreguläre Komparativform mejor." },
+  { parts:["La calidad de este producto es ","__"," la del año pasado."], blanks:["peor que"], blocks:["peor que","más mala que","menor que","menos buena que"], hint:"Die Qualität dieses Produkts ist schlechter als die des letzten Jahres.", explain:"Irreguläre Form: malo/mala → peor." },
+  { parts:["Esta versión del programa es ","__"," la anterior."], blanks:["mejor que"], blocks:["mejor que","más buena que","mayor que","más bien que"], hint:"Diese Programmversion ist besser als die vorherige.", explain:"Irreguläre Form: bueno/buena → mejor." },
+  { parts:["Los nuevos alumnos son ","__"," los del año pasado."], blanks:["menores que"], blocks:["menores que","más jóvenes que","peores que","menos grandes que"], hint:"Die neuen Schüler sind jünger als die vom letzten Jahr. (Plural)", explain:"Irreguläre Pluralform: joven/pequeño → menores (Pl.)." },
+  { parts:["El resultado de hoy es ","__"," el de la semana pasada."], blanks:["peor que"], blocks:["peor que","más malo que","menor que","menos bueno que"], hint:"Das heutige Ergebnis ist schlechter als das der letzten Woche.", explain:"Irreguläre Form: malo → peor. Nie 'más malo'!" },
+  { parts:["Mi abuela es ","__"," mi madre."], blanks:["mayor que"], blocks:["mayor que","más grande que","mejor que","más mayor que"], hint:"Meine Großmutter ist älter als meine Mutter.", explain:"Für Alter bei Personen: mayor que — kein 'más mayor' (doppelter Komparativ)!" },
+  { parts:["Después de estudiar, los resultados son ","__"," antes."], blanks:["mejores que"], blocks:["mejores que","más buenos que","mayores que","peores que"], hint:"Nach dem Lernen sind die Ergebnisse besser als vorher. (Plural)", explain:"Irreguläre Pluralform: bueno → mejores. Nie 'más buenos'!" }
+];
+
+
+let currentTask = null;
+let lastIdx = -1; // avoid immediate repeat
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function generateQuestion() {
+  // Pick a random question, avoid immediate repeat
+  let idx;
+  do { idx = Math.floor(Math.random() * POOL.length); } while (idx === lastIdx && POOL.length > 1);
+  lastIdx = idx;
+
+  const q = POOL[idx];
+  currentTask = {
+    parts:      q.parts,
+    blanks:     q.blanks,
+    blocks:     shuffle(q.blocks),
+    hint:       q.hint,
+    explain:    q.explain,
+    filled:     new Array(q.blanks.length).fill(null),
+    activeSlot: 0,
+    checked:    false
+  };
+
+  document.getElementById('task-wrap').style.display = 'block';
+  renderTask();
+}
+
+/* ── RENDER TASK ── */
+function renderTask() {
+  const container = document.getElementById('task-container');
+  const q = currentTask;
+
+  /* sentence with blanks */
+  let blankIdx = 0;
+  let sentHTML = '<div class="sentence-line">';
+  q.parts.forEach(part => {
+    if (part === '__') {
+      const bi  = blankIdx++;
+      const val = q.filled[bi];
+      let cls   = 'blank-slot';
+      if (val)                           cls += ' filled';
+      if (bi === q.activeSlot && !q.checked) cls += ' active-slot';
+      if (q.checked) cls += val === q.blanks[bi] ? ' correct-slot' : ' wrong-slot';
+      const label = val
+        ? val
+        : (bi === q.activeSlot && !q.checked ? '▸ hier' : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;');
+      const click = q.checked ? '' : `onclick="slotClick(${bi})"`;
+      sentHTML += `<span class="${cls}" data-slot="${bi}" ${click}>${label}</span>`;
+    } else {
+      sentHTML += `<span class="sent-text">${part}</span>`;
+    }
+  });
+  sentHTML += '</div>';
+
+  /* block chips */
+  let blocksHTML = q.blocks.map((b, i) => {
+    const usedCount  = q.filled.filter(f => f === b).length;
+    const totalCount = q.blocks.filter(bl => bl === b).length;
+    const isUsed     = usedCount >= totalCount;
+    return `<span class="block-chip${isUsed ? ' used' : ''}" onclick="blockClick(${i})">${b}</span>`;
+  }).join('');
+
+  /* feedback */
+  let fbHTML = '', fbClass = 'quiz-feedback';
+  if (q.checked) {
+    const allOk = q.blanks.every((ans, i) => q.filled[i] === ans);
+    if (allOk) {
+      fbHTML  = `✓ ${q.explain}`;
+      fbClass += ' ok';
+    } else {
+      fbHTML  = `✗ Nicht ganz. Richtig: <strong>${q.blanks.join(' · ')}</strong> — ${q.explain}`;
+      fbClass += ' bad';
+    }
+  }
+
+  const allFilled    = q.filled.every(f => f !== null);
+  const clearDisabled = q.filled.every(f => f === null) ? 'disabled' : '';
+
+  container.innerHTML = `
+    <p class="quiz-hint">${q.hint}</p>
+    ${sentHTML}
+    <div style="margin-top:20px;">
+      <div class="blocks-label">Bausteine — klicken zum Einsetzen</div>
+      <div class="blocks-tray">${blocksHTML}</div>
+    </div>
+    <div class="${fbClass}">${fbHTML}</div>
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" ${clearDisabled} onclick="clearSlots()">Leeren</button>
+      ${q.checked
+        ? `<button class="btn" onclick="generateQuestion()">✦ Nächste Aufgabe</button>`
+        : `<button class="btn" ${allFilled ? '' : 'disabled'} onclick="checkAnswer()">Prüfen</button>`
+      }
+    </div>`;
+}
+
+function slotClick(bi) {
+  if (currentTask.checked) return;
+  if (currentTask.filled[bi] !== null) currentTask.filled[bi] = null;
+  currentTask.activeSlot = bi;
+  renderTask();
+}
+
+function blockClick(i) {
+  const q = currentTask;
+  if (q.checked) return;
+  const val        = q.blocks[i];
+  const usedCount  = q.filled.filter(f => f === val).length;
+  const totalCount = q.blocks.filter(b => b === val).length;
+  if (usedCount >= totalCount) return;
+
+  q.filled[q.activeSlot] = val;
+
+  // advance active slot
+  const nextEmpty = q.filled.findIndex((f, idx) => idx > q.activeSlot && f === null);
+  if (nextEmpty !== -1) q.activeSlot = nextEmpty;
+  else {
+    const first = q.filled.findIndex(f => f === null);
+    if (first !== -1) q.activeSlot = first;
+  }
+  renderTask();
+}
+
+function clearSlots() {
+  currentTask.filled     = new Array(currentTask.blanks.length).fill(null);
+  currentTask.activeSlot = 0;
+  renderTask();
+}
+
+function checkAnswer() {
+  if (!currentTask.filled.every(f => f !== null)) return;
+  currentTask.checked = true;
+  renderTask();
+}
+</script>
+
+</body>
+</html>
